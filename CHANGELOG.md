@@ -1,13 +1,14 @@
 # Changelog
 
-All notable changes to **Hoshin Kanri Live**, a single-file HTML tool for running a Hoshin Kanri session live. Newest release first. Builds up to v1.2.0 were made offline and uploaded to GitHub together, so the dates below are the saved-file dates of each build, not release dates. v1.3.0 was built afterwards.
+All notable changes to **Hoshin Kanri Live**, a single-file HTML tool for running a Hoshin Kanri session live. Newest release first. Builds up to v1.2.0 were made offline and uploaded to GitHub together, so the dates below are the saved-file dates of each build, not release dates. v1.3.0 and v1.4.0 were built afterwards.
 
 ## Version map
 
-The original build numbers (v1 to v18) map to release numbers as follows. v1.3.0 was built after that archive.
+The original build numbers (v1 to v18) map to release numbers as follows. v1.3.0 and v1.4.0 were built after that archive.
 
 | Original | Release | Date | File |
 |---|---|---|---|
+| built after the archive | v1.4.0 | 2026-11-29 | `Hoshin-Kanri-Live-v1.4.0.html` |
 | built after the archive | v1.3.0 | 2026-11-26 | `Hoshin-Kanri-Live-v1.3.0.html` |
 | v18 | v1.2.0 | 2026-10-16 | `Hoshin-Kanri-Live-v1.2.0.html` |
 | v17 | v1.1.0 | 2026-10-07 | `Hoshin-Kanri-Live-v1.1.0.html` |
@@ -29,6 +30,18 @@ The original build numbers (v1 to v18) map to release numbers as follows. v1.3.0
 | v1 | v0.1.0 | 2026-09-23 | `Hoshin-Kanri-Live-v0.1.0.html` |
 
 ## [Unreleased]
+
+## [v1.4.0] - 2026-11-29
+Opens ready to use: the FULL template is loaded by default, and the Reload now button is gone.
+
+### Added
+- **Default input.** The page now opens with the FULL Hoshin Kanri template already loaded (its placeholder goals, objectives, initiatives with owners, metrics and correlations), shown as "FULL Hoshin Kanri (default)" in the top bar. It is built into the file as data, so no file or import step is needed.
+
+### Changed
+- **Open File replaces the default.** Opening an `.xlsx`, `.xlsm`, `.zip` or `.json` file overwrites whatever is on the page, as before. Refreshing the page returns to the default.
+
+### Removed
+- **Reload now button** and its handler. With on-page editing and Open File it had no remaining use (the Excel file is no longer re-read in the background, see [v0.12.0](#v0120---2026-09-28)).
 
 ## [v1.3.0] - 2026-11-26
 Fully offline. The four libraries are now built into the file, so nothing is loaded from the internet. Every future build will ship this way.
