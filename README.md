@@ -36,7 +36,7 @@
 
 ## Quick start
 1. Open the [live demo](https://dvynsh3.github.io/Hoshin-Kanri/), or download `index.html` and double-click it. The file is about 2 MB and needs no connection.
-2. Click **Open File** and choose [`examples/sample-session.json`](examples/sample-session.json) to load a dummy session. To start blank, skip this step.
+2. The page opens with the FULL template's placeholder text already loaded. To use something else, click **Open File** and choose [`examples/sample-session.json`](examples/sample-session.json) (a dummy session) or your own file. It replaces what is on the page.
 3. Go to **Matrix** and stay on **Full Matrix**. Double-click a title to rename it, click a cell to change a link, use the white **+** buttons to add rows or columns.
 4. Open **Overview** and click an initiative.
 
@@ -55,7 +55,7 @@ Expected result: the matrix and the other tabs update as you edit, and clicking 
 - Links between organisation or CEO goals and metrics. In my view they make the exercise more confusing and are not directly relevant to it. Dropping them streamlined the flow and made the tool quicker to understand, and the loss is minimal.
 
 ## Known limits
-- Single user, on one device. There is no sharing or multi-user editing, and data lives in the browser tab only. It is not saved automatically, so refreshing the page loses it. Use **Export all** to save a session.
+- Opening a file replaces everything on the page, and refreshing returns to the built-in FULL template. Single user, on one device. There is no sharing or multi-user editing, and data lives in the browser tab only. It is not saved automatically, so refreshing the page loses it. Use **Export all** to save a session.
 - Excel import reads the template's fixed layout: up to 15 objectives, 15 metrics, 15 initiatives and 5 goals. Notes are not carried by Excel import.
 - Sankey labels longer than 28 characters are shortened with an ellipsis.
 - The file is about 2 MB because four libraries (SheetJS, ExcelJS, JSZip and html2canvas) are built into it. Earlier builds loaded them from the internet; from v1.3.0 nothing is loaded from outside.
@@ -82,6 +82,7 @@ Latest: **v1.3.0** (2026-11-26). Full detail in [CHANGELOG.md](CHANGELOG.md) and
 | v1.0.0 | 2026-09-30 | Sankey and Bow-tie PNG exports fixed (they were solid black). |
 | v1.2.0 | 2026-10-16 | Initiative owners editable in the matrix, e.g. `Marketing (Amit, Kapil)`. |
 | v1.3.0 | 2026-11-26 | Fully offline: the libraries are built into the file, so nothing is loaded from the internet. |
+| v1.4.0 | 2026-11-29 | Opens with the FULL template already loaded; Reload now button removed. |
 
 Versions v0.1.0 to v1.2.0 are archived builds restored from local backups, uploaded to GitHub together in November 2026; the source at each tag is the repository snapshot at upload, not the original code for that version. I built them offline, so their dates are the saved-file dates of each build, not release dates, and the commit history is not a record of the build. v1.3.0 was built after that upload, and every future build will have the libraries built in.
 
@@ -89,7 +90,7 @@ Versions v0.1.0 to v1.2.0 are archived builds restored from local backups, uploa
 Open an [issue](../../issues). Useful to include: browser and version, what you clicked, what you expected, and a screenshot using dummy data. Please do not attach files with confidential strategy content.
 
 ## How this was built
-I owned the problem, the scope, the trade-offs and the testing: I specified each view and change, tried every build against my own template and reported what was wrong. Claude (Anthropic) wrote most of the implementation from those instructions.
+I owned the problem, the scope, the trade-offs and the testing: I specified each view and change, tried every build against my own template and reported what was wrong. Claude wrote most of the implementation from those instructions.
 
 ## Credits
 - Example data is fictional. Its theme is loosely based on the generic international-expansion example in [Asana's Hoshin Kanri guide](https://asana.com/resources/hoshin-kanri).
