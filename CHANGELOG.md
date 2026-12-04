@@ -1,13 +1,14 @@
 # Changelog
 
-All notable changes to **Hoshin Kanri Live**, a single-file HTML tool for running a Hoshin Kanri session live. Newest release first. Builds up to v1.2.0 were made offline and uploaded to GitHub together, so the dates below are the saved-file dates of each build, not release dates. v1.3.0 and v1.4.0 were built afterwards.
+All notable changes to **Hoshin Kanri Live**, a single-file HTML tool for running a Hoshin Kanri session live. Newest release first. Builds up to v1.2.0 were made offline and uploaded to GitHub together, so the dates below are the saved-file dates of each build, not release dates. v1.3.0 onwards were built afterwards.
 
 ## Version map
 
-The original build numbers (v1 to v18) map to release numbers as follows. v1.3.0 and v1.4.0 were built after that archive.
+The original build numbers (v1 to v18) map to release numbers as follows. v1.3.0 onwards were built after that archive.
 
 | Original | Release | Date | File |
 |---|---|---|---|
+| built after the archive | v1.5.0 | 2026-12-04 | `Hoshin-Kanri-Live-v1.5.0.html` |
 | built after the archive | v1.4.0 | 2026-11-29 | `Hoshin-Kanri-Live-v1.4.0.html` |
 | built after the archive | v1.3.0 | 2026-11-26 | `Hoshin-Kanri-Live-v1.3.0.html` |
 | v18 | v1.2.0 | 2026-10-16 | `Hoshin-Kanri-Live-v1.2.0.html` |
@@ -30,6 +31,20 @@ The original build numbers (v1 to v18) map to release numbers as follows. v1.3.0
 | v1 | v0.1.0 | 2026-09-23 | `Hoshin-Kanri-Live-v0.1.0.html` |
 
 ## [Unreleased]
+
+## [v1.5.0] - 2026-12-04
+Installable as an app (progressive web app) with the new HK logo. It opens offline from the home screen, desktop or taskbar.
+
+### Added
+- **Progressive web app.** A web app manifest (`manifest.webmanifest`) and an offline service worker (`sw.js`) make the hosted page installable in Chrome, Edge and Android browsers (and via Add to Home Screen on iPhone and iPad). It opens in its own window, with no browser bar.
+- **HK logo and icon set** in `icons/`: a white H and orange K on the app's dark background. Includes an SVG icon, 192 and 512 px icons, a maskable 512 px icon for Android's adaptive shapes, an Apple touch icon and a 32 px favicon. The logo also appears in the top bar next to the title (drawn inline, so `index.html` stays self-contained).
+- **Install app button** in the top bar. It only appears when the browser offers installation, and disappears once the app is installed.
+- **Offline cache.** The service worker stores the app files on first visit and serves them with no connection. It refreshes them in the background when online. A new version waits until every open window of the app is closed, so a session in progress is never reloaded under you.
+- Page title, description, theme colour and iOS home-screen settings added to the page head.
+
+### Changed
+- The top-bar title is now preceded by the HK logo, and the Export all button sits in a right-aligned group with Install app.
+- Opening `index.html` by double-click still works exactly as before. Service workers only run on `https://` or `localhost`, so on a `file://` page the app skips registration and installation.
 
 ## [v1.4.0] - 2026-11-29
 Opens ready to use: the FULL template is loaded by default, and the Reload now button is gone.
