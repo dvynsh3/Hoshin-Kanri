@@ -6,7 +6,7 @@
 [![Live demo](https://img.shields.io/badge/demo-live-brightgreen.svg)](https://dvynsh3.github.io/Hoshin-Kanri/)
 [![Latest release](https://img.shields.io/github/v/release/dvynsh3/Hoshin-Kanri)](../../releases)
 
-**Try it:** [live demo](https://dvynsh3.github.io/Hoshin-Kanri/)  ·  **Status:** active  ·  **Platform:** browser (Chrome or Edge recommended), works fully offline
+**Try it:** [live demo](https://dvynsh3.github.io/Hoshin-Kanri/)  ·  **Status:** active  ·  **Platform:** browser or installable app (PWA), works fully offline
 
 <!-- SCREENSHOT: hero -->
 ![The Full Matrix view with three goals above, five objectives on the left, six metrics on the right and six initiatives below a central X, filled with colour-coded strong and medium links (dummy data).](docs/screenshots/hoshin-kanri-hero.png)
@@ -40,6 +40,8 @@
 3. Go to **Matrix** and stay on **Full Matrix**. Double-click a title to rename it, click a cell to change a link, use the white **+** buttons to add rows or columns.
 4. Open **Overview** and click an initiative.
 
+To install it as an app, open the live demo in Chrome or Edge and use **Install app** in the top bar (or the install icon in the address bar). On iPhone or iPad use Share, then Add to Home Screen. It then opens in its own window and works with no connection.
+
 Expected result: the matrix and the other tabs update as you edit, and clicking an initiative dims everything not connected to it.
 
 ## Decisions and trade-offs
@@ -60,18 +62,20 @@ Expected result: the matrix and the other tabs update as you edit, and clicking 
 - Sankey labels longer than 28 characters are shortened with an ellipsis.
 - The file is about 2 MB because four libraries (SheetJS, ExcelJS, JSZip and html2canvas) are built into it. Earlier builds loaded them from the internet; from v1.3.0 nothing is loaded from outside.
 - Chrome or Edge recommended. The app opens on the Goals tab.
+- Installing and the offline cache need the page to be served over `https://` (the live demo is). A double-clicked `index.html` works but cannot be installed. An update to the installed app takes effect after you close all its windows and reopen it. Closing the app still clears the data on the page, so use **Export all** first.
 - Excel limits sheet names to 31 characters, so the second exported sheet is named "Objective, Initiatives, Metrics".
 
 ## Privacy and data
 - Everything you type stays in your browser. The tool has no backend, no analytics and makes no network calls of its own.
 - Nothing is requested from the internet. The libraries are built into the file, so the page works with no connection. (Builds before v1.3.0 loaded them from `cdnjs.cloudflare.com`.)
 - Exports are created on your device and saved by your browser. Sample data in this repo is fictional.
+- If you install it, the browser stores the app files (not your data) so it can open offline.
 
 ## Evidence
 A test run was conducted with a few people. No usage numbers collected yet.
 
 ## Version history
-Latest: **v1.3.0** (2026-11-26). Full detail in [CHANGELOG.md](CHANGELOG.md) and [Releases](../../releases).
+Latest: **v1.5.0** (2026-12-04). Full detail in [CHANGELOG.md](CHANGELOG.md) and [Releases](../../releases).
 
 | Version | Date | What changed for the user |
 |---|---|---|
@@ -83,14 +87,15 @@ Latest: **v1.3.0** (2026-11-26). Full detail in [CHANGELOG.md](CHANGELOG.md) and
 | v1.2.0 | 2026-10-16 | Initiative owners editable in the matrix, e.g. `Marketing (Amit, Kapil)`. |
 | v1.3.0 | 2026-11-26 | Fully offline: the libraries are built into the file, so nothing is loaded from the internet. |
 | v1.4.0 | 2026-11-29 | Opens with the FULL template already loaded; Reload now button removed. |
+| v1.5.0 | 2026-12-04 | Installable as an app with the HK logo; opens offline from your home screen or desktop. |
 
-Versions v0.1.0 to v1.2.0 are archived builds restored from local backups, uploaded to GitHub together in November 2026; the source at each tag is the repository snapshot at upload, not the original code for that version. I built them offline, so their dates are the saved-file dates of each build, not release dates, and the commit history is not a record of the build. v1.3.0 was built after that upload, and every future build will have the libraries built in.
+Versions v0.1.0 to v1.2.0 are archived builds restored from local backups, uploaded to GitHub together in November 2026; the source at each tag is the repository snapshot at upload, not the original code for that version. I built them offline, so their dates are the saved-file dates of each build, not release dates, and the commit history is not a record of the build. v1.3.0 and later were built after that upload, and every future build will have the libraries built in.
 
 ## Feedback
 Open an [issue](../../issues). Useful to include: browser and version, what you clicked, what you expected, and a screenshot using dummy data. Please do not attach files with confidential strategy content.
 
 ## How this was built
-I owned the problem, the scope, the trade-offs and the testing: I specified each view and change, tried every build against my own template and reported what was wrong. Claude wrote most of the implementation from those instructions.
+I owned the problem, the scope, the trade-offs and the testing: I specified each view and change, tried every build against my own template and reported what was wrong. AI tools wrote most of the implementation from those instructions.
 
 ## Credits
 - Example data is fictional. Its theme is loosely based on the generic international-expansion example in [Asana's Hoshin Kanri guide](https://asana.com/resources/hoshin-kanri).
@@ -124,7 +129,8 @@ I owned the problem, the scope, the trade-offs and the testing: I specified each
 
 **Repo layout**
 ```
-index.html        The whole tool, libraries included (HTML + CSS + JS in one file), currently v1.3.0
+index.html        The whole tool, libraries included (HTML + CSS + JS in one file), currently v1.5.0
+manifest.webmanifest, sw.js, icons/   App manifest, offline service worker and the HK logo icons (for installing)
 examples/         sample-session.json, a dummy session to load with Open File
 templates/        FULL Hoshin Kanri.xlsx is the template Open File imports;
                   Hoshin Kanri.xlsx is its first version, kept for archive only
